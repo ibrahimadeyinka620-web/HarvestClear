@@ -1,0 +1,6 @@
+{
+  "name": "FieldLedger",
+  "description": "Agricultural unsold crop intake, buyer deposit reservation, and simulated escrow & resilience pool dashboard.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
