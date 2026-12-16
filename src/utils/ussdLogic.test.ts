@@ -69,7 +69,7 @@ test('USSD option 3 shows emergency pool balance and supports payout simulation'
     '2026-12-16'
   );
   assert.equal(poolStep.nextState.step, 'emergency_pool');
-  assert.match(poolStep.nextState.screenLines.join('\n'), /\$404\.00/);
+  assert.match(poolStep.nextState.screenLines.join('\n'), /₦404\.00/);
 
   const disburseStep = processUssdInput(
     poolStep.nextState,
@@ -80,7 +80,7 @@ test('USSD option 3 shows emergency pool balance and supports payout simulation'
   );
   assert.equal(disburseStep.triggerShock, true);
   assert.equal(disburseStep.nextState.step, 'emergency_disbursed');
-  assert.match(disburseStep.nextState.screenLines.join('\n'), /\$354\.00/);
+  assert.match(disburseStep.nextState.screenLines.join('\n'), /₦354\.00/);
 });
 
 test('parseUssdSellInput rejects incomplete lines with helpful error', () => {

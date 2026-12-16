@@ -40,9 +40,9 @@ Three kilometers away, a wholesale buyer has a half-empty cold truck and cash re
   - **WhatsApp Voice-Note & Audio Extractor**: Farmers paste a message like *"15 baskets of tomatoes, Kaduna road, harvest tomorrow, ₦8,000"*—or record/upload an actual audio clip—and review structured JSON before confirming.
   - **`*35678#` USSD Simulator**: Basic-phone keypad workflow (`1 = sell crop`, `2 = check pickup`, `3 = emergency pool`) operating without any external telecom gateway.
 - **Interactive Grain & Produce Benchmark Preview**
-  - Right on the landing hero, buyers and reviewers can toggle live benchmark lots (**Roma Tomatoes**, **Yellow Maize**, **White Sorghum**, **Paddy Rice**) and watch the upfront liquidity readout, SVG settlement pipeline, and `$50.00` shock-relief math recalculate in sync.
+  - Right on the landing hero, buyers and reviewers can toggle live benchmark lots (**Roma Tomatoes**, **Yellow Maize**, **White Sorghum**, **Paddy Rice**) and watch the upfront liquidity readout, SVG settlement pipeline, and `₦50.00` shock-relief math recalculate in sync.
 - **Built-In Mutual Climate & Transit Shock Pool**
-  - Every buyer reservation automatically contributes **2% of expected contract value** into a shared resilience buffer, allowing immediate shock disbursements (demonstrated with an auditable **Before / Payout / After** `$50.00` relief trigger).
+  - Every buyer reservation automatically contributes **2% of expected contract value** into a shared resilience buffer, allowing immediate shock disbursements (demonstrated with an auditable **Before / Payout / After** `₦50.00` relief trigger).
 - **Human-in-the-Loop AI Verification**
   - No AI extraction is ever published blindly. Every parsed listing (`crop`, `quantity`, `unit`, `location`, `harvestDate`, `expectedPrice`) is rendered explicitly for farmer confirmation before entering the buyer reservation marketplace.
 
@@ -71,7 +71,7 @@ Every contract reservation uses pure, unit-tested arithmetic in `src/utils/escro
 | **Estimated Farmer Payout** | `95.5%` of expected lot price | Net share committed to the grower upon settlement. |
 | **Resilience Pool Allocation** | `2.0%` of expected lot price | Automatically seeds the mutual weather and transit shock reserve. |
 | **Escrow Clearing Fee** | `2.5%` of expected lot price | Covers verification and clearing operations. |
-| **Shock Relief Disbursement** | `$50.00` default payout | Deducted transparently from the resilience pool with immutable before/after audit rows. |
+| **Shock Relief Disbursement** | `₦50.00` default payout | Deducted transparently from the resilience pool with immutable before/after audit rows. |
 
 ### Tech Stack
 
@@ -93,7 +93,7 @@ Every contract reservation uses pure, unit-tested arithmetic in `src/utils/escro
 3. **Buyer Reservation (`Tab 2`)**  
    Filter or search listings and click **Reserve and pay deposit** on any available crop lot.
 4. **Escrow & Resilience Dashboard (`Tab 3`)**  
-   Confirm that **Simulated Escrow Balance** increased by 25%, **Upfront Payout Ready** shows 50%, and **Resilience Pool Balance** grew by 2%. Click **Simulate shock** to disburse `$50.00` and inspect the **Before balance / Shock payout / After balance** audit comparison.
+   Confirm that **Simulated Escrow Balance** increased by 25%, **Upfront Payout Ready** shows 50%, and **Resilience Pool Balance** grew by 2%. Click **Simulate shock** to disburse `₦50.00` and inspect the **Before balance / Shock payout / After balance** audit comparison.
 
 ---
 

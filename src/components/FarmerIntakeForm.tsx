@@ -534,7 +534,7 @@ export function FarmerIntakeForm({
                   <div>
                     <dt className="text-slate-500">expectedPrice</dt>
                     <dd className="mt-0.5 font-mono font-medium tabular-nums text-slate-900">
-                      {extractedData.expectedPrice.toLocaleString()}
+                      {formatCurrency(extractedData.expectedPrice)}
                     </dd>
                   </div>
                 </dl>
@@ -711,14 +711,14 @@ export function FarmerIntakeForm({
                     htmlFor="expected-price"
                     className="block text-sm font-medium text-slate-800"
                   >
-                    Expected price (USD)
+                    Expected price (NGN)
                   </label>
                   <div className="relative mt-1.5">
                     <span
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center font-mono text-sm text-slate-500"
                     >
-                      $
+                      ₦
                     </span>
                     <input
                       id="expected-price"
@@ -729,7 +729,7 @@ export function FarmerIntakeForm({
                       required
                       value={values.expectedPrice}
                       onChange={(e) => handleChange('expectedPrice', e.target.value)}
-                      placeholder="1800.00"
+                      placeholder="8000.00"
                       aria-invalid={Boolean(errors.expectedPrice)}
                       aria-describedby={
                         errors.expectedPrice ? 'expected-price-error' : undefined

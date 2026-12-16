@@ -127,7 +127,7 @@ export function validateCropForm(values: CropFormValues): CropFormErrors {
     !Number.isFinite(parsedPrice) ||
     parsedPrice <= 0
   ) {
-    errors.expectedPrice = 'Enter an expected total price greater than $0.';
+    errors.expectedPrice = 'Enter an expected total price greater than ₦0.';
   }
 
   return errors;
@@ -275,9 +275,9 @@ export function computeEscrowSummary(
 }
 
 export function formatCurrency(amount: number): string {
-  return new Intl.NumberFormat('en-US', {
+  return new Intl.NumberFormat('en-NG', {
     style: 'currency',
-    currency: 'USD',
+    currency: 'NGN',
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   }).format(amount);

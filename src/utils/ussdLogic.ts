@@ -5,7 +5,11 @@ import type {
   QuantityUnit,
   ShockEvent,
 } from '../types/crop';
-import { formatCurrency, formatHarvestDate } from './escrowLogic';
+import {
+  DEFAULT_SHOCK_PAYOUT_AMOUNT,
+  formatCurrency,
+  formatHarvestDate,
+} from './escrowLogic';
 import { addDaysIso, normalizeUnit } from './voiceExtraction';
 
 export type UssdStep =
@@ -177,7 +181,7 @@ export function processUssdInput(
             `Pool balance: ${formatCurrency(summary.resiliencePoolBalance)}`,
             `Protected reserved lots: ${summary.reservedCount}`,
             `Total relief paid: ${formatCurrency(summary.resiliencePoolDisbursedTotal)}`,
-            '1 = Request emergency shock payout ($50.00)',
+            `1 = Request emergency shock payout (${formatCurrency(DEFAULT_SHOCK_PAYOUT_AMOUNT)})`,
             '0 = Back to menu',
           ],
         },
@@ -226,7 +230,7 @@ export function processUssdInput(
         return {
           nextState: {
             ...currentState,
-            errorMessage: 'Emergency pool balance is currently $0.00.',
+            errorMessage: 'Emergency pool balance is currently ₦0.00.',
           },
         };
       }

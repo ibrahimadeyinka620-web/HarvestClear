@@ -290,7 +290,7 @@ export function EscrowDashboard({
                     {crop.status === 'reserved'
                       ? formatCurrency(crop.depositPaid)
                       : crop.status === 'settled'
-                        ? '$0.00'
+                        ? '₦0.00'
                         : '—'}
                   </td>
                   <td className="px-4 py-3.5 text-right font-mono tabular-nums">

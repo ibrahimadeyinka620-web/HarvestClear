@@ -10,6 +10,7 @@ import {
   computeEscrowSummary,
   createInitialSeedCrops,
   createListingFromForm,
+  formatCurrency,
   reserveCropListing,
   settleCropListing,
   simulateResilienceShock,
@@ -56,7 +57,7 @@ test('reserving a crop transitions status, sets 50% upfront payout ready, and ad
   const initialCrops = createInitialSeedCrops();
   const initialSummary = computeEscrowSummary(initialCrops);
 
-  // Initial seed has 1 reserved crop ($3,200 expected => $800 deposit, $1,600 upfront, $64 resilience)
+  // Initial seed has 1 reserved crop (₦3,200 expected => ₦800 deposit, ₦1,600 upfront, ₦64 resilience)
   assert.equal(initialSummary.simulatedEscrowBalance, 800);
   assert.equal(initialSummary.upfrontPayoutReadyTotal, 1600);
   assert.equal(initialSummary.farmerPayoutPercentage, FARMER_PAYOUT_PERCENTAGE);
@@ -65,7 +66,7 @@ test('reserving a crop transitions status, sets 50% upfront payout ready, and ad
     BASE_RESILIENCE_POOL_BALANCE + 64
   );
 
-  // Add a newly submitted crop ($1,800) and reserve it
+  // Add a newly submitted crop (₦1,800) and reserve it
   const newCrop = createListingFromForm(
     {
       cropName: 'Heirloom Roma Tomatoes',
@@ -135,4 +136,9 @@ test('settling a reserved crop releases escrow balance while retaining resilienc
     summary.resiliencePoolBalance,
     BASE_RESILIENCE_POOL_BALANCE + 64
   );
+});
+
+test('formatCurrency formats crop and escrow amounts in Nigerian Naira (NGN)', () => {
+  assert.equal(formatCurrency(8000), '₦8,000.00');
+  assert.equal(formatCurrency(0), '₦0.00');
 });
